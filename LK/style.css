@@ -1,0 +1,508 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+@font-face {
+  font-family: "inter-regular";
+  src: url(fonts/Inter-Regular.otf);
+}
+@font-face {
+  font-family: "inter-medium";
+  src: url(fonts/Inter-Medium.otf);
+}
+@font-face {
+  font-family: "inter-bold";
+  src: url(fonts/Inter-Bold.otf);
+}
+:root {
+  --dark-green: #00332F;
+  --green: #6ACCC6;
+  --gray-green: #3D9992;
+  --white: #fff;
+}
+
+.profile {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5vh;
+}
+.profile .overlay {
+  width: 100%;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 999;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transition: 0.4s all ease;
+}
+.profile .overlay.active {
+  display: flex;
+  opacity: 1;
+}
+.profile .overlay .monetization {
+  width: 35%;
+  height: 80vh;
+  background: var(--white);
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+  padding: 40px;
+  transform: scale(0.8);
+  transition: 0.4s all ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-image: url(resource/dollar-circle_bg.svg);
+  background-position: right 0;
+  background-repeat: no-repeat;
+}
+.profile .overlay .monetization.active {
+  transform: scale(1);
+}
+.profile .overlay .monetization .bg_dollar {
+  width: 250px;
+  height: 250px;
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  opacity: 0.15;
+  pointer-events: none;
+}
+.profile .overlay .monetization .nazad {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--gray-green);
+  background: var(--white);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: 0.3s all ease;
+  position: absolute;
+  z-index: 2;
+  top: 2vw;
+  left: 2vw;
+}
+.profile .overlay .monetization .nazad img {
+  width: 16px;
+  height: 16px;
+  filter: brightness(0) saturate(100%) invert(35%) sepia(60%) saturate(400%) hue-rotate(131deg) brightness(90%) contrast(85%);
+}
+.profile .overlay .monetization .nazad:hover {
+  background: var(--green);
+  border-color: var(--green);
+}
+.profile .overlay .monetization .nazad:hover img {
+  filter: brightness(0) invert(1);
+}
+.profile .overlay .monetization .center {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+}
+.profile .overlay .monetization .center h1 {
+  color: var(--dark-green);
+  font-family: "inter-regular";
+  font-size: 32px;
+  font-weight: bold;
+  margin: 0;
+}
+.profile .overlay .monetization .center .ob_money {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+.profile .overlay .monetization .center .ob_money .option_money {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
+  align-items: center;
+  gap: 30px;
+}
+.profile .overlay .monetization .center .ob_money .option_money img {
+  width: 2px;
+  height: 40px;
+}
+.profile .overlay .monetization .center .ob_money .option_money div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+.profile .overlay .monetization .center .ob_money .option_money div h3 {
+  color: var(--dark-green);
+  font-family: "inter-regular";
+  font-size: 28px;
+  font-weight: bold;
+  margin: 0;
+}
+.profile .overlay .monetization .center .ob_money .option_money div p {
+  color: var(--gray-green);
+  font-family: "inter-regular";
+  font-size: 14px;
+  margin: 0;
+}
+.profile .overlay .monetization .center .ob_money button {
+  width: 100%;
+  height: 44px;
+  background: var(--green);
+  border: none;
+  border-radius: 8px;
+  color: var(--white);
+  font-family: "inter-regular";
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s all ease;
+}
+.profile .overlay .monetization .center .ob_money button:hover {
+  background: var(--gray-green);
+  box-shadow: 0px 5px 15px rgba(106, 204, 198, 0.4);
+}
+.profile .overlay .monetization .center .adding_babki {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+.profile .overlay .monetization .center .adding_babki h2 {
+  color: var(--dark-green);
+  font-family: "inter-regular";
+  font-size: 24px;
+  font-weight: bold;
+  margin: 0;
+}
+.profile .overlay .monetization .center .adding_babki .vibar {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+}
+.profile .overlay .monetization .center .adding_babki .vibar a {
+  color: var(--gray-green);
+  font-family: "inter-regular";
+  font-size: 14px;
+  text-decoration: none;
+  transition: 0.3s all ease;
+  cursor: pointer;
+}
+.profile .overlay .monetization .center .adding_babki .vibar a.focus {
+  color: var(--dark-green);
+  border-bottom: 2px solid var(--green);
+}
+.profile .overlay .monetization .center .adding_babki .vibar a:hover {
+  color: var(--dark-green);
+}
+.profile .overlay .monetization .center .adding_babki .inputos {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.profile .overlay .monetization .center .adding_babki .inputos input[type=number] {
+  width: 100%;
+  height: 44px;
+  border: 2px solid var(--green);
+  border-radius: 8px;
+  padding: 10px 15px;
+  color: var(--dark-green);
+  font-family: "inter-regular";
+  font-size: 14px;
+  background: var(--white);
+}
+.profile .overlay .monetization .center .adding_babki .inputos input[type=number]:focus {
+  outline: none;
+  border-color: var(--gray-green);
+}
+.profile .overlay .monetization .center .adding_babki .inputos input[type=number]::placeholder {
+  color: var(--gray-green);
+}
+.profile .overlay .monetization .center .adding_babki .inputos div {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+}
+.profile .overlay .monetization .center .adding_babki .inputos div input {
+  width: 50%;
+  height: 44px;
+  border: 2px solid var(--green);
+  border-radius: 8px;
+  padding: 10px 15px;
+  color: var(--dark-green);
+  font-family: "inter-regular";
+  font-size: 14px;
+  background: var(--white);
+}
+.profile .overlay .monetization .center .adding_babki .inputos div input:focus {
+  outline: none;
+  border-color: var(--gray-green);
+}
+.profile .overlay .monetization .center .adding_babki .inputos div input::placeholder {
+  color: var(--gray-green);
+}
+.profile .overlay .monetization .center .adding_babki .sogl {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 15px 0;
+  border-top: 1px solid var(--green);
+}
+.profile .overlay .monetization .center .adding_babki .sogl input[type=checkbox] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--green);
+  cursor: pointer;
+  margin-top: 2px;
+}
+.profile .overlay .monetization .center .adding_babki .sogl p {
+  color: var(--gray-green);
+  font-family: "inter-regular";
+  font-size: 13px;
+  line-height: 18px;
+  margin: 0;
+}
+.profile .overlay .monetization .center .adding_babki .sogl p a {
+  color: var(--green);
+  text-decoration: none;
+  transition: 0.3s all ease;
+}
+.profile .overlay .monetization .center .adding_babki .sogl p a:hover {
+  color: var(--dark-green);
+}
+.profile .overlay .monetization .center .adding_babki .poplnits {
+  width: 100%;
+  height: 44px;
+  background: var(--green);
+  border: none;
+  border-radius: 8px;
+  color: var(--white);
+  font-family: "inter-regular";
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s all ease;
+}
+.profile .overlay .monetization .center .adding_babki .poplnits:hover {
+  background: var(--gray-green);
+  box-shadow: 0px 5px 15px rgba(106, 204, 198, 0.4);
+}
+.profile .cartochka {
+  width: 60%;
+  height: 65vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--green);
+  box-shadow: 0px 10px 30px rgba(106, 204, 198, 0.2);
+}
+.profile .cartochka .verh {
+  width: 100%;
+  height: 50%;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.profile .cartochka .verh .banner {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--green) 0%, var(--gray-green) 100%);
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.profile .cartochka .verh .avatarka {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: var(--green);
+  border: 10px solid var(--white);
+  position: absolute;
+  bottom: -75px;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  box-sizing: content-box;
+}
+.profile .cartochka .verh .avatarka img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.profile .cartochka .niz {
+  width: 100%;
+  height: 40%;
+  background: var(--white);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 5%;
+}
+.profile .cartochka .niz .buttons {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+}
+.profile .cartochka .niz .buttons button {
+  width: 40px;
+  height: 40px;
+  border-radius: 100px;
+  border-style: none;
+  background-color: #fff;
+  border: 1px solid var(--green);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: 0.3s all ease;
+}
+.profile .cartochka .niz .buttons button:hover {
+  box-shadow: 0px 5px 15px rgba(106, 204, 198, 0.4);
+}
+.profile .cartochka .niz .info {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+.profile .cartochka .niz .info h1 {
+  color: var(--dark-green);
+  font-family: "inter-regular";
+  font-size: 28px;
+  font-weight: bold;
+  margin: 0;
+}
+.profile .cartochka .niz .info h6 {
+  color: var(--gray-green);
+  font-family: "inter-regular";
+  font-size: 16px;
+  margin: 0;
+}
+.profile .cartochka .niz .info p {
+  width: 50%;
+  color: var(--gray-green);
+  font-family: "inter-regular";
+  font-size: 18px;
+  line-height: 22px;
+  max-width: 80%;
+  opacity: 0.8;
+  margin: 0;
+}
+.profile .publish {
+  width: 60%;
+  height: 7vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-style: none;
+  background: var(--gray-green);
+  border-radius: 6px;
+  color: var(--white);
+  font-family: "inter-medium";
+  font-size: 32px;
+  cursor: pointer;
+  transition: 0.3s all ease;
+}
+.profile .publish:hover {
+  background: var(--green);
+}
+
+@media (max-width: 768px) {
+  .profile .cartochka {
+    width: 90%;
+    height: 75vh;
+  }
+  .profile .cartochka .verh .avatarka {
+    width: 120px;
+    height: 120px;
+    bottom: -60px;
+  }
+  .profile .cartochka .niz {
+    padding: 75px 25px 30px 25px;
+  }
+  .profile .cartochka .niz .buttons button {
+    width: 35px;
+    height: 35px;
+  }
+  .profile .cartochka .niz .buttons button img {
+    width: 18px;
+    height: 18px;
+  }
+  .profile .cartochka .niz .info h1 {
+    font-size: 24px;
+  }
+  .profile .cartochka .niz .info h6 {
+    font-size: 14px;
+  }
+  .profile .cartochka .niz .info p {
+    font-size: 13px;
+    max-width: 90%;
+  }
+}
+@media (max-width: 425px) {
+  .profile .cartochka {
+    width: 95%;
+    height: 70vh;
+  }
+  .profile .cartochka .verh .avatarka {
+    width: 100px;
+    height: 100px;
+    bottom: -50px;
+  }
+  .profile .cartochka .niz {
+    padding: 65px 20px 25px 20px;
+  }
+  .profile .cartochka .niz .buttons {
+    gap: 10px;
+  }
+  .profile .cartochka .niz .buttons button {
+    width: 32px;
+    height: 32px;
+  }
+  .profile .cartochka .niz .buttons button img {
+    width: 16px;
+    height: 16px;
+  }
+  .profile .cartochka .niz .info h1 {
+    font-size: 20px;
+  }
+  .profile .cartochka .niz .info h6 {
+    font-size: 12px;
+  }
+  .profile .cartochka .niz .info p {
+    font-size: 12px;
+    line-height: 18px;
+    max-width: 100%;
+  }
+}
+
+/*# sourceMappingURL=style.css.map */
