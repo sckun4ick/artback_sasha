@@ -52,21 +52,18 @@
   opacity: 1;
 }
 .profile .overlay .monetization {
-  width: 35%;
+  width: 40%;
   height: 80vh;
   background: var(--white);
   border-radius: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   position: relative;
   overflow: hidden;
   padding: 40px;
   transform: scale(0.8);
   transition: 0.4s all ease;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background-image: url(resource/dollar-circle_bg.svg);
-  background-position: right 0;
-  background-repeat: no-repeat;
 }
 .profile .overlay .monetization.active {
   transform: scale(1);
@@ -80,11 +77,20 @@
   opacity: 0.15;
   pointer-events: none;
 }
+.profile .overlay .monetization .main_screen, .profile .overlay .monetization .card_screen {
+  display: none;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+.profile .overlay .monetization .main_screen.active, .profile .overlay .monetization .card_screen.active {
+  display: flex;
+}
 .profile .overlay .monetization .nazad {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  border: 2px solid var(--gray-green);
+  border: 2px solid var(--green);
   background: var(--white);
   display: flex;
   justify-content: center;
@@ -92,9 +98,9 @@
   cursor: pointer;
   transition: 0.3s all ease;
   position: absolute;
+  top: 30px;
+  left: 30px;
   z-index: 2;
-  top: 2vw;
-  left: 2vw;
 }
 .profile .overlay .monetization .nazad img {
   width: 16px;
@@ -108,11 +114,38 @@
 .profile .overlay .monetization .nazad:hover img {
   filter: brightness(0) invert(1);
 }
+.profile .overlay .monetization .toBalance {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  position: absolute;
+  top: 35px;
+  left: 30px;
+  z-index: 2;
+  transition: 0.3s all ease;
+}
+.profile .overlay .monetization .toBalance img {
+  width: 16px;
+  height: 16px;
+  filter: brightness(0) saturate(100%) invert(35%) sepia(60%) saturate(400%) hue-rotate(131deg) brightness(90%) contrast(85%);
+}
+.profile .overlay .monetization .toBalance p {
+  color: var(--green);
+  font-family: "inter-regular";
+  font-size: 14px;
+}
+.profile .overlay .monetization .toBalance:hover {
+  opacity: 0.7;
+}
 .profile .overlay .monetization .center {
-  width: 50%;
+  width: 60%;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   align-items: center;
   gap: 25px;
 }
@@ -122,46 +155,66 @@
   font-size: 32px;
   font-weight: bold;
   margin: 0;
+  margin-top: 10px;
 }
-.profile .overlay .monetization .center .ob_money {
+.profile .overlay .monetization .center .balance {
   width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 20px;
+  gap: 10px;
+  border: 2px solid var(--green);
+  border-radius: 12px;
+  padding: 20px;
 }
-.profile .overlay .monetization .center .ob_money .option_money {
-  width: 100%;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-evenly;
-  align-items: center;
-  gap: 30px;
-}
-.profile .overlay .monetization .center .ob_money .option_money img {
-  width: 2px;
-  height: 40px;
-}
-.profile .overlay .monetization .center .ob_money .option_money div {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px;
-}
-.profile .overlay .monetization .center .ob_money .option_money div h3 {
+.profile .overlay .monetization .center .balance p {
   color: var(--dark-green);
   font-family: "inter-regular";
-  font-size: 28px;
+  font-size: 18px;
+  margin: 0;
+}
+.profile .overlay .monetization .center .balance h2 {
+  color: var(--dark-green);
+  font-family: "inter-regular";
+  font-size: 48px;
   font-weight: bold;
   margin: 0;
 }
-.profile .overlay .monetization .center .ob_money .option_money div p {
-  color: var(--gray-green);
+.profile .overlay .monetization .center .withdraw, .profile .overlay .monetization .center .add {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.profile .overlay .monetization .center .withdraw h3, .profile .overlay .monetization .center .add h3 {
+  color: var(--dark-green);
   font-family: "inter-regular";
-  font-size: 14px;
+  font-size: 22px;
+  font-weight: bold;
   margin: 0;
 }
-.profile .overlay .monetization .center .ob_money button {
+.profile .overlay .monetization .center .withdraw input, .profile .overlay .monetization .center .add input {
+  width: 100%;
+  height: 44px;
+  border: 2px solid var(--green);
+  border-radius: 8px;
+  padding: 10px 15px;
+  color: var(--dark-green);
+  font-family: "inter-regular";
+  font-size: 14px;
+  background: var(--white);
+}
+.profile .overlay .monetization .center .withdraw input:focus, .profile .overlay .monetization .center .add input:focus {
+  outline: none;
+  border-color: var(--gray-green);
+}
+.profile .overlay .monetization .center .withdraw input::-moz-placeholder, .profile .overlay .monetization .center .add input::-moz-placeholder {
+  color: var(--gray-green);
+}
+.profile .overlay .monetization .center .withdraw input::placeholder, .profile .overlay .monetization .center .add input::placeholder {
+  color: var(--gray-green);
+}
+.profile .overlay .monetization .center .withdraw button, .profile .overlay .monetization .center .add button {
   width: 100%;
   height: 44px;
   background: var(--green);
@@ -173,31 +226,18 @@
   cursor: pointer;
   transition: 0.3s all ease;
 }
-.profile .overlay .monetization .center .ob_money button:hover {
+.profile .overlay .monetization .center .withdraw button:hover, .profile .overlay .monetization .center .add button:hover {
   background: var(--gray-green);
   box-shadow: 0px 5px 15px rgba(106, 204, 198, 0.4);
 }
-.profile .overlay .monetization .center .adding_babki {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 20px;
-}
-.profile .overlay .monetization .center .adding_babki h2 {
-  color: var(--dark-green);
-  font-family: "inter-regular";
-  font-size: 24px;
-  font-weight: bold;
-  margin: 0;
-}
-.profile .overlay .monetization .center .adding_babki .vibar {
+.profile .overlay .monetization .center .vibar {
   width: 100%;
   display: flex;
   flex-direction: row;
   gap: 20px;
+  align-self: flex-start;
 }
-.profile .overlay .monetization .center .adding_babki .vibar a {
+.profile .overlay .monetization .center .vibar a {
   color: var(--gray-green);
   font-family: "inter-regular";
   font-size: 14px;
@@ -205,20 +245,20 @@
   transition: 0.3s all ease;
   cursor: pointer;
 }
-.profile .overlay .monetization .center .adding_babki .vibar a.focus {
+.profile .overlay .monetization .center .vibar a.focus {
   color: var(--dark-green);
   border-bottom: 2px solid var(--green);
 }
-.profile .overlay .monetization .center .adding_babki .vibar a:hover {
+.profile .overlay .monetization .center .vibar a:hover {
   color: var(--dark-green);
 }
-.profile .overlay .monetization .center .adding_babki .inputos {
+.profile .overlay .monetization .center .inputos {
   width: 100%;
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
-.profile .overlay .monetization .center .adding_babki .inputos input[type=number] {
+.profile .overlay .monetization .center .inputos input[type=number] {
   width: 100%;
   height: 44px;
   border: 2px solid var(--green);
@@ -229,20 +269,23 @@
   font-size: 14px;
   background: var(--white);
 }
-.profile .overlay .monetization .center .adding_babki .inputos input[type=number]:focus {
+.profile .overlay .monetization .center .inputos input[type=number]:focus {
   outline: none;
   border-color: var(--gray-green);
 }
-.profile .overlay .monetization .center .adding_babki .inputos input[type=number]::placeholder {
+.profile .overlay .monetization .center .inputos input[type=number]::-moz-placeholder {
   color: var(--gray-green);
 }
-.profile .overlay .monetization .center .adding_babki .inputos div {
+.profile .overlay .monetization .center .inputos input[type=number]::placeholder {
+  color: var(--gray-green);
+}
+.profile .overlay .monetization .center .inputos div {
   width: 100%;
   display: flex;
   flex-direction: row;
   gap: 12px;
 }
-.profile .overlay .monetization .center .adding_babki .inputos div input {
+.profile .overlay .monetization .center .inputos div input {
   width: 50%;
   height: 44px;
   border: 2px solid var(--green);
@@ -253,14 +296,17 @@
   font-size: 14px;
   background: var(--white);
 }
-.profile .overlay .monetization .center .adding_babki .inputos div input:focus {
+.profile .overlay .monetization .center .inputos div input:focus {
   outline: none;
   border-color: var(--gray-green);
 }
-.profile .overlay .monetization .center .adding_babki .inputos div input::placeholder {
+.profile .overlay .monetization .center .inputos div input::-moz-placeholder {
   color: var(--gray-green);
 }
-.profile .overlay .monetization .center .adding_babki .sogl {
+.profile .overlay .monetization .center .inputos div input::placeholder {
+  color: var(--gray-green);
+}
+.profile .overlay .monetization .center .sogl {
   width: 100%;
   display: flex;
   flex-direction: row;
@@ -269,29 +315,29 @@
   padding: 15px 0;
   border-top: 1px solid var(--green);
 }
-.profile .overlay .monetization .center .adding_babki .sogl input[type=checkbox] {
+.profile .overlay .monetization .center .sogl input[type=checkbox] {
   width: 18px;
   height: 18px;
   accent-color: var(--green);
   cursor: pointer;
   margin-top: 2px;
 }
-.profile .overlay .monetization .center .adding_babki .sogl p {
+.profile .overlay .monetization .center .sogl p {
   color: var(--gray-green);
   font-family: "inter-regular";
   font-size: 13px;
   line-height: 18px;
   margin: 0;
 }
-.profile .overlay .monetization .center .adding_babki .sogl p a {
+.profile .overlay .monetization .center .sogl p a {
   color: var(--green);
   text-decoration: none;
   transition: 0.3s all ease;
 }
-.profile .overlay .monetization .center .adding_babki .sogl p a:hover {
+.profile .overlay .monetization .center .sogl p a:hover {
   color: var(--dark-green);
 }
-.profile .overlay .monetization .center .adding_babki .poplnits {
+.profile .overlay .monetization .center .save_card {
   width: 100%;
   height: 44px;
   background: var(--green);
@@ -303,7 +349,237 @@
   cursor: pointer;
   transition: 0.3s all ease;
 }
-.profile .overlay .monetization .center .adding_babki .poplnits:hover {
+.profile .overlay .monetization .center .save_card:hover {
+  background: var(--gray-green);
+  box-shadow: 0px 5px 15px rgba(106, 204, 198, 0.4);
+}
+.profile .overlay .profile_settings {
+  width: 40%;
+  height: auto;
+  max-height: 90vh;
+  background: var(--white);
+  border-radius: 20px;
+  position: relative;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 40px;
+  transform: scale(0.8);
+  transition: 0.4s all ease;
+}
+.profile .overlay .profile_settings::-webkit-scrollbar {
+  width: 4px;
+}
+.profile .overlay .profile_settings::-webkit-scrollbar-thumb {
+  background: var(--green);
+  border-radius: 100px;
+}
+.profile .overlay .profile_settings.active {
+  transform: scale(1);
+}
+.profile .overlay .profile_settings .bg_dollar {
+  width: 250px;
+  height: 250px;
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  opacity: 0.15;
+  pointer-events: none;
+}
+.profile .overlay .profile_settings .nazad {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--green);
+  background: var(--white);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: 0.3s all ease;
+  position: absolute;
+  top: 30px;
+  left: 30px;
+  z-index: 2;
+}
+.profile .overlay .profile_settings .nazad img {
+  width: 16px;
+  height: 16px;
+  filter: brightness(0) saturate(100%) invert(35%) sepia(60%) saturate(400%) hue-rotate(131deg) brightness(90%) contrast(85%);
+}
+.profile .overlay .profile_settings .nazad:hover {
+  background: var(--green);
+  border-color: var(--green);
+}
+.profile .overlay .profile_settings .nazad:hover img {
+  filter: brightness(0) invert(1);
+}
+.profile .overlay .profile_settings .center {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+.profile .overlay .profile_settings .center .banner_section {
+  width: 100%;
+  height: 180px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+.profile .overlay .profile_settings .center .banner_section .banner {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--green) 0%, var(--gray-green) 100%);
+  border-radius: 16px;
+}
+.profile .overlay .profile_settings .center .banner_section .avatarka {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: var(--gray-green);
+  border: 5px solid var(--white);
+  position: absolute;
+  top: 25px;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+}
+.profile .overlay .profile_settings .center .banner_section .avatarka img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+.profile .overlay .profile_settings .center .banner_section .avatarka:hover {
+  opacity: 0.85;
+}
+.profile .overlay .profile_settings .center .profile_form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 30px;
+}
+.profile .overlay .profile_settings .center .profile_form input, .profile .overlay .profile_settings .center .profile_form textarea {
+  width: 100%;
+  border: 2px solid var(--green);
+  border-radius: 8px;
+  padding: 12px 15px;
+  color: var(--dark-green);
+  font-family: "inter-regular";
+  font-size: 14px;
+  background: var(--white);
+  resize: none;
+}
+.profile .overlay .profile_settings .center .profile_form input:focus, .profile .overlay .profile_settings .center .profile_form textarea:focus {
+  outline: none;
+  border-color: var(--gray-green);
+}
+.profile .overlay .profile_settings .center .profile_form input::-moz-placeholder, .profile .overlay .profile_settings .center .profile_form textarea::-moz-placeholder {
+  color: var(--gray-green);
+}
+.profile .overlay .profile_settings .center .profile_form input::placeholder, .profile .overlay .profile_settings .center .profile_form textarea::placeholder {
+  color: var(--gray-green);
+}
+.profile .overlay .profile_settings .center .profile_form textarea {
+  min-height: 100px;
+}
+.profile .overlay .profile_settings .center .profile_form .save_profile {
+  width: 100%;
+  height: 44px;
+  background: var(--green);
+  border: none;
+  border-radius: 8px;
+  color: var(--white);
+  font-family: "inter-regular";
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s all ease;
+  margin-top: 5px;
+}
+.profile .overlay .profile_settings .center .profile_form .save_profile:hover {
+  background: var(--gray-green);
+  box-shadow: 0px 5px 15px rgba(106, 204, 198, 0.4);
+}
+.profile .overlay .profile_settings .center .personal_data {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.profile .overlay .profile_settings .center .personal_data h2 {
+  color: var(--dark-green);
+  font-family: "inter-regular";
+  font-size: 22px;
+  font-weight: bold;
+  margin: 0;
+}
+.profile .overlay .profile_settings .center .personal_data input {
+  width: 100%;
+  height: 44px;
+  border: 2px solid var(--green);
+  border-radius: 8px;
+  padding: 10px 15px;
+  color: var(--dark-green);
+  font-family: "inter-regular";
+  font-size: 14px;
+  background: var(--white);
+}
+.profile .overlay .profile_settings .center .personal_data input:focus {
+  outline: none;
+  border-color: var(--gray-green);
+}
+.profile .overlay .profile_settings .center .personal_data input::-moz-placeholder {
+  color: var(--gray-green);
+}
+.profile .overlay .profile_settings .center .personal_data input::placeholder {
+  color: var(--gray-green);
+}
+.profile .overlay .profile_settings .center .personal_data .password_row {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+}
+.profile .overlay .profile_settings .center .personal_data .password_row input {
+  flex: 1;
+}
+.profile .overlay .profile_settings .center .personal_data .password_row .change_pass {
+  height: 44px;
+  padding: 0 20px;
+  background: var(--green);
+  border: none;
+  border-radius: 8px;
+  color: var(--white);
+  font-family: "inter-regular";
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.3s all ease;
+  white-space: nowrap;
+}
+.profile .overlay .profile_settings .center .personal_data .password_row .change_pass:hover {
+  background: var(--gray-green);
+  box-shadow: 0px 5px 15px rgba(106, 204, 198, 0.4);
+}
+.profile .overlay .profile_settings .center .personal_data .save_data {
+  width: 100%;
+  height: 44px;
+  background: var(--green);
+  border: none;
+  border-radius: 8px;
+  color: var(--white);
+  font-family: "inter-regular";
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s all ease;
+  margin-top: 5px;
+}
+.profile .overlay .profile_settings .center .personal_data .save_data:hover {
   background: var(--gray-green);
   box-shadow: 0px 5px 15px rgba(106, 204, 198, 0.4);
 }
@@ -351,7 +627,8 @@
 .profile .cartochka .verh .avatarka img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
 }
 .profile .cartochka .niz {
   width: 100%;
@@ -503,6 +780,4 @@
     line-height: 18px;
     max-width: 100%;
   }
-}
-
-/*# sourceMappingURL=style.css.map */
+}/*# sourceMappingURL=style.css.map */

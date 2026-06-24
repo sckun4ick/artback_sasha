@@ -11,53 +11,95 @@
 
     </header>
     <section class="profile">
-        <div class="overlay">
-
-            <!-- <div class="settings">
-
-            </div> -->
+        <!-- Оверлей монетизации -->
+        <div class="overlay" id="monetizationOverlay">
             <div class="monetization">
-                <button id="nazad" class="nazad">
-                    <img src="resource/Vector.svg" alt="">
-                </button>
-                <div class="center">
-                    <h1>Монетизация</h1>
-                    <div class="ob_money">
-                        <div class="option_money">
-                            <div>
-                                <h3>0₽</h3>
-                                <p>Призовых</p>
-                            </div>
-                            <img src="resource/Line 4.svg" alt="">
-                            <div>
-                                <h3>0₽</h3>
-                                <p>Донаты</p>
-                            </div>
+                <img src="resource/dollar-circle_bg.svg" alt="" class="bg_dollar">
+
+                <!-- Главный экран -->
+                <div class="main_screen active">
+                    <button id="nazad" class="nazad">
+                        <img src="resource/Vector.svg" alt="">
+                    </button>
+                    <div class="center">
+                        <h1>Монетизация</h1>
+                        <div class="balance">
+                            <p>Баланс:</p>
+                            <h2 id="balanceSum">0₽</h2>
                         </div>
-                        <button>Вывести</button>
+                        <div class="withdraw">
+                            <h3>Вывести</h3>
+                            <input type="number" placeholder="Сколько вывести" id="withdrawInput">
+                            <button id="withdrawBtn">Вывести</button>
+                        </div>
+                        <div class="add">
+                            <h3>Пополнить</h3>
+                            <input type="number" placeholder="Сколько пополнить" id="addInput">
+                            <button id="addBtn">Пополнить</button>
+                        </div>
                     </div>
-                    <div class="adding_babki">
-                        <h2>Пополнить</h2>
+                </div>
+
+                <!-- Экран карты -->
+                <div class="card_screen">
+                    <button id="toBalance" class="toBalance">
+                        <img src="resource/Vector.svg" alt="">
+                        <p>К балансу</p>
+                    </button>
+                    <div class="center">
+                        <h1>Монетизация</h1>
                         <div class="vibar">
                             <a href="" class="focus">По карте</a>
                             <a href="">СБП</a>
                             <a href="">По телефону</a>
                         </div>
                         <div class="inputos">
-                            <input type="number" placeholder="Номер карты">
+                            <input type="number" placeholder="Номер карты" id="cardNumber">
                             <div>
-                                <input type="date" placeholder="гг./гг">
-                                <input type="number" placeholder="СVC">
+                                <input type="text" placeholder="гг./гг" id="cardDate">
+                                <input type="number" placeholder="CVC" id="cardCvc">
                             </div>
                         </div>
                         <div class="sogl">
-                            <input type="checkbox">
+                            <input type="checkbox" id="soglCheck">
                             <p>Я принимаю <a href="">пользовательское соглашение и обработку персональных данных.</a></p>
                         </div>
-                        <button class="poplnits">Пополнить</button>
+                        <button class="save_card" id="saveCardBtn">Сохранить карту</button>
                     </div>
                 </div>
-            
+            </div>
+        </div>
+
+        <!-- Оверлей настроек профиля -->
+        <div class="overlay" id="profileOverlay">
+            <div class="profile_settings">
+                <img src="resource/dollar-circle_bg.svg" alt="" class="bg_dollar">
+                <button id="profileNazad" class="nazad">
+                    <img src="resource/Vector.svg" alt="">
+                </button>
+                <div class="center">
+                    <div class="banner_section">
+                        <div class="banner"></div>
+                        <div class="avatarka">
+                            <img src="resource/avatar-placeholder.svg" alt="" id="avatarPreview">
+                        </div>
+                    </div>
+                    <div class="profile_form">
+                        <input type="text" placeholder="Никнейм" id="nickInput">
+                        <input type="text" placeholder="@username" id="usernameInput">
+                        <textarea placeholder="Описание" id="descInput" rows="4"></textarea>
+                        <button class="save_profile" id="saveProfileBtn">Сохранить</button>
+                    </div>
+                    <div class="personal_data">
+                        <h2>Персональные данные</h2>
+                        <input type="email" placeholder="Электронная почта" id="emailInput">
+                        <div class="password_row">
+                            <input type="password" placeholder="Пароль" id="passwordInput">
+                            <button class="change_pass" id="changePassBtn">Сменить пароль</button>
+                        </div>
+                        <button class="save_data" id="saveDataBtn">Сохранить данные</button>
+                    </div>
+                </div>
             </div>
         </div>
         <div class="cartochka">
@@ -89,6 +131,6 @@
     <div class="potom">
 
     </div>
-    <script src="index.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>

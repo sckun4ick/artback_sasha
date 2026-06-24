@@ -1,0 +1,418 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+@font-face {
+  font-family: "inter-regular";
+  src: url(fonts/Inter-Regular.otf);
+}
+@font-face {
+  font-family: "inter-medium";
+  src: url(fonts/Inter-Medium.otf);
+}
+@font-face {
+  font-family: "inter-bold";
+  src: url(fonts/Inter-Bold.otf);
+}
+:root {
+  --dark-green: #00332F;
+  --green: #6ACCC6;
+  --gray-green: #3D9992;
+  --white: #fff;
+}
+
+.promo_section {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--bg-wgray);
+  padding: 40px 0;
+}
+.promo_section .center {
+  width: 80%;
+  height: 90%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.promo_section .center .promo_card {
+  width: 100%;
+  background: var(--white);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.1);
+  transition: 0.5s all ease;
+}
+.promo_section .center .promo_card .card_content {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  transition: 0.5s all ease;
+}
+.promo_section .center .promo_card .card_content .text_block {
+  width: 50%;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transition: 0.5s all ease;
+}
+.promo_section .center .promo_card .card_content .text_block h1 {
+  color: #4A0E0E;
+  font-family: "inter-bold";
+  font-weight: bold;
+  font-size: 36px;
+  margin: 0;
+}
+.promo_section .center .promo_card .card_content .text_block h3 {
+  color: #8B2E2E;
+  font-family: "inter-regular";
+  font-size: 18px;
+  margin: 0;
+}
+.promo_section .center .promo_card .card_content .text_block p {
+  color: var(--text-gray);
+  font-family: "inter-regular";
+  font-size: 16px;
+  line-height: 22px;
+  margin: 0;
+}
+.promo_section .center .promo_card .card_content .text_block .details_btn {
+  width: 200px;
+  height: 44px;
+  background: #8B2E2E;
+  border: none;
+  border-radius: 6px;
+  color: var(--white);
+  font-family: "inter-regular";
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.3s all ease;
+}
+.promo_section .center .promo_card .card_content .text_block .details_btn:hover {
+  background: #6B1E1E;
+  box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.2);
+}
+.promo_section .center .promo_card .card_content .image_block {
+  width: 50%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  transition: 0.5s all ease;
+  position: relative;
+}
+.promo_section .center .promo_card .card_content .image_block::before {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: rgba(139, 46, 46, 0.15);
+  border-radius: 50%;
+  z-index: 0;
+}
+.promo_section .center .promo_card .card_content .image_block .smesher_img {
+  width: 80%;
+  max-height: 400px;
+  -o-object-fit: contain;
+     object-fit: contain;
+  z-index: 1;
+  transition: 0.5s all ease;
+}
+.promo_section .center .promo_card .expanded_content {
+  width: 100%;
+  max-height: 0;
+  overflow: hidden;
+  transition: 0.5s all ease;
+  opacity: 0;
+}
+.promo_section .center .promo_card .expanded_content.active {
+  max-height: 2000px;
+  opacity: 1;
+}
+.promo_section .center .promo_card .expanded_content .dates_block {
+  width: 100%;
+  height: 25vh;
+  background: url(resource/bg\ \(1\).svg);
+  background-repeat: no-repeat;
+  background-size: cover;
+  padding: 30px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  align-items: center;
+  gap: 15px;
+}
+.promo_section .center .promo_card .expanded_content .dates_block p {
+  color: var(--white);
+  font-family: "inter-regular";
+  font-size: 18px;
+  margin: 0;
+}
+.promo_section .center .promo_card .expanded_content .dates_block p strong {
+  color: var(--white);
+}
+.promo_section .center .promo_card .expanded_content .info_block {
+  width: 100%;
+  padding: 40px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
+  align-items: flex-start;
+  gap: 40px;
+}
+.promo_section .center .promo_card .expanded_content .info_block .theme, .promo_section .center .promo_card .expanded_content .info_block .accents {
+  width: 40%;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.promo_section .center .promo_card .expanded_content .info_block .theme h2, .promo_section .center .promo_card .expanded_content .info_block .accents h2 {
+  color: #8B2E2E;
+  font-family: "inter-regular";
+  font-weight: bold;
+  font-size: 22px;
+  margin: 0;
+}
+.promo_section .center .promo_card .expanded_content .info_block .theme p, .promo_section .center .promo_card .expanded_content .info_block .accents p {
+  color: var(--text-gray);
+  font-family: "inter-regular";
+  font-size: 14px;
+  line-height: 22px;
+  margin: 0;
+}
+.promo_section .center .promo_card .expanded_content .info_block .theme ul, .promo_section .center .promo_card .expanded_content .info_block .accents ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.promo_section .center .promo_card .expanded_content .info_block .theme ul li, .promo_section .center .promo_card .expanded_content .info_block .accents ul li {
+  color: var(--text-gray);
+  font-family: "inter-regular";
+  font-size: 14px;
+  line-height: 22px;
+}
+.promo_section .center .promo_card .expanded_content .info_block .theme ul li strong, .promo_section .center .promo_card .expanded_content .info_block .accents ul li strong {
+  color: var(--text-black);
+}
+.promo_section .center .promo_card .expanded_content .prizes_block {
+  width: 100%;
+  background: #1a1a1a;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+.promo_section .center .promo_card .expanded_content .prizes_block h2 {
+  color: var(--white);
+  font-family: "inter-regular";
+  font-weight: bold;
+  font-size: 28px;
+  margin: 0;
+  text-align: center;
+}
+.promo_section .center .promo_card .expanded_content .prizes_block .prizes {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 20px;
+}
+.promo_section .center .promo_card .expanded_content .prizes_block .prizes .prize {
+  width: 30%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+.promo_section .center .promo_card .expanded_content .prizes_block .prizes .prize img {
+  width: 100%;
+  max-height: 180px;
+  -o-object-fit: contain;
+     object-fit: contain;
+  border-radius: 8px;
+}
+.promo_section .center .promo_card .expanded_content .prizes_block .prizes .prize h3 {
+  color: #B41313;
+  font-family: "inter-regular";
+  font-weight: bold;
+  font-size: 20px;
+  margin: 0;
+}
+.promo_section .center .promo_card .expanded_content .prizes_block .prizes .prize p {
+  width: 80%;
+  color: var(--white);
+  font-family: "inter-regular";
+  font-size: 13px;
+  line-height: 20px;
+  text-align: center;
+  margin: 0;
+}
+.promo_section .center .promo_card .expanded_content .action_buttons {
+  width: 100%;
+  padding: 30px 40px;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 20px;
+}
+.promo_section .center .promo_card .expanded_content .action_buttons .participate_btn {
+  width: 250px;
+  height: 44px;
+  background: #8B2E2E;
+  border: none;
+  border-radius: 6px;
+  color: var(--white);
+  font-family: "inter-regular";
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.3s all ease;
+}
+.promo_section .center .promo_card .expanded_content .action_buttons .participate_btn:hover {
+  background: #6B1E1E;
+  box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.2);
+}
+.promo_section .center .promo_card .expanded_content .action_buttons .collapse_btn {
+  width: 250px;
+  height: 44px;
+  background: var(--white);
+  border: 2px solid #8B2E2E;
+  border-radius: 6px;
+  color: #8B2E2E;
+  font-family: "inter-regular";
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.3s all ease;
+}
+.promo_section .center .promo_card .expanded_content .action_buttons .collapse_btn:hover {
+  background: #f5f5f5;
+}
+.promo_section .center .promo_card.expanded .card_content .text_block {
+  width: 100%;
+  padding: 60px 40px;
+  align-items: center;
+  text-align: center;
+}
+.promo_section .center .promo_card.expanded .card_content .text_block h1 {
+  font-size: 42px;
+}
+.promo_section .center .promo_card.expanded .card_content .text_block p {
+  max-width: 700px;
+}
+.promo_section .center .promo_card.expanded .card_content .text_block .details_btn {
+  display: none;
+}
+.promo_section .center .promo_card.expanded .card_content .image_block {
+  width: 0;
+  opacity: 0;
+  transform: translateX(100px);
+}
+
+@media (max-width: 768px) {
+  .promo_section .center {
+    width: 90%;
+  }
+  .promo_section .center .promo_card .card_content {
+    flex-direction: column;
+  }
+  .promo_section .center .promo_card .card_content .text_block {
+    width: 100%;
+    padding: 30px 20px;
+  }
+  .promo_section .center .promo_card .card_content .text_block h1 {
+    font-size: 28px;
+  }
+  .promo_section .center .promo_card .card_content .image_block {
+    width: 100%;
+    height: 250px;
+  }
+  .promo_section .center .promo_card.expanded .card_content .text_block h1 {
+    font-size: 32px;
+  }
+  .promo_section .center .promo_card .expanded_content .info_block {
+    flex-direction: column;
+    padding: 30px 20px;
+  }
+  .promo_section .center .promo_card .expanded_content .info_block .theme, .promo_section .center .promo_card .expanded_content .info_block .accents {
+    width: 100%;
+  }
+  .promo_section .center .promo_card .expanded_content .prizes_block {
+    padding: 30px 20px;
+  }
+  .promo_section .center .promo_card .expanded_content .prizes_block .prizes {
+    flex-direction: column;
+  }
+  .promo_section .center .promo_card .expanded_content .prizes_block .prizes .prize {
+    width: 100%;
+  }
+  .promo_section .center .promo_card .expanded_content .action_buttons {
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+  }
+  .promo_section .center .promo_card .expanded_content .action_buttons .participate_btn, .promo_section .center .promo_card .expanded_content .action_buttons .collapse_btn {
+    width: 100%;
+    max-width: 300px;
+  }
+}
+@media (max-width: 425px) {
+  .promo_section .center {
+    width: 95%;
+  }
+  .promo_section .center .promo_card .card_content .text_block {
+    padding: 20px 15px;
+  }
+  .promo_section .center .promo_card .card_content .text_block h1 {
+    font-size: 24px;
+  }
+  .promo_section .center .promo_card .card_content .text_block h3 {
+    font-size: 16px;
+  }
+  .promo_section .center .promo_card .card_content .text_block p {
+    font-size: 13px;
+  }
+  .promo_section .center .promo_card .card_content .image_block {
+    height: 200px;
+  }
+  .promo_section .center .promo_card.expanded .card_content .text_block {
+    padding: 40px 20px;
+  }
+  .promo_section .center .promo_card.expanded .card_content .text_block h1 {
+    font-size: 26px;
+  }
+  .promo_section .center .promo_card .expanded_content .dates_block {
+    padding: 20px 15px;
+  }
+  .promo_section .center .promo_card .expanded_content .dates_block p {
+    font-size: 13px;
+  }
+  .promo_section .center .promo_card .expanded_content .info_block {
+    padding: 20px 15px;
+  }
+  .promo_section .center .promo_card .expanded_content .info_block h2 {
+    font-size: 18px;
+  }
+  .promo_section .center .promo_card .expanded_content .prizes_block {
+    padding: 20px 15px;
+  }
+  .promo_section .center .promo_card .expanded_content .prizes_block h2 {
+    font-size: 22px;
+  }
+  .promo_section .center .promo_card .expanded_content .prizes_block .prize h3 {
+    font-size: 18px;
+  }
+  .promo_section .center .promo_card .expanded_content .prizes_block .prize p {
+    font-size: 12px;
+  }
+}/*# sourceMappingURL=style.css.map */
